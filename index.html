@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin XPlay</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <h1><span class="brand-x">X</span>Play <small>Admin</small></h1>
+  <div id="userBox" hidden>
+    <span id="serverBadge"></span>
+    <span id="adminEmail"></span>
+    <button id="logoutBtn" class="btn ghost">Salir</button>
+  </div>
+</header>
+
+<!-- LOGIN -->
+<section id="loginView" class="card">
+  <h2>Conectar al servidor XPlay</h2>
+  <form id="loginForm">
+    <label>URL del servidor
+      <input type="url" id="serverUrl" required placeholder="http://localhost:3000" />
+      <small class="hint">Ej: <code>http://192.168.1.50:3000</code> o <code>https://api.tudominio.com</code> (sin barra final)</small>
+    </label>
+    <div class="row">
+      <button type="button" id="testServerBtn" class="btn ghost">Probar conexión</button>
+      <span id="testMsg" class="msg"></span>
+    </div>
+    <hr />
+    <label>Email admin <input type="email" id="loginEmail" required /></label>
+    <label>Contraseña <input type="password" id="loginPassword" required /></label>
+    <button class="btn primary" type="submit">Entrar</button>
+    <p id="loginError" class="error"></p>
+  </form>
+</section>
+
+<!-- PANEL -->
+<main id="panelView" hidden>
+  <nav class="tabs">
+    <button class="tab active" data-tab="movies">🎬 Películas</button>
+    <button class="tab" data-tab="vendors">👥 Vendedores</button>
+    <button class="tab" data-tab="settings">⚙️ Servidor</button>
+  </nav>
+
+  <!-- MOVIES -->
+  <section id="moviesTab" class="tab-panel">
+    <div class="card">
+      <h2>Subir película al servidor</h2>
+      <p class="hint">Esta película aparecerá automáticamente en la app XPlay (sección "En XPlay").</p>
+      <form id="movieForm" enctype="multipart/form-data">
+        <label>Título <input name="title" required maxlength="200" /></label>
+        <label>Descripción <textarea name="description" rows="3" maxlength="4000"></textarea></label>
+        <label>Categoría <input name="category" maxlength="80" placeholder="acción, drama, infantil..." /></label>
+        <label>Video (mp4, mkv, webm) <input type="file" name="video" accept="video/*" required /></label>
+        <label>Póster (imagen vertical 2:3) <input type="file" name="poster" accept="image/*" /></label>
+        <div id="uploadProgress" class="progress" hidden><div class="bar"></div><span></span></div>
+        <button class="btn primary" type="submit">Subir al servidor</button>
+        <p id="movieMsg" class="msg"></p>
+      </form>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2>Películas en el servidor (<span id="movieCount">0</span>)</h2>
+        <button class="btn ghost" id="reloadMovies">Recargar</button>
+      </div>
+      <div id="movieList" class="list"></div>
+    </div>
+  </section>
+
+  <!-- VENDORS -->
+  <section id="vendorsTab" class="tab-panel" hidden>
+    <div class="card">
+      <h2 id="vendorFormTitle">Nuevo vendedor</h2>
+      <form id="vendorForm">
+        <label>Nombre <input name="name" required maxlength="120" /></label>
+        <label>IP <input name="ip" required maxlength="60" placeholder="192.168.1.1" /></label>
+        <label>Número <input name="number" required maxlength="30" /></label>
+        <label>País <input name="country" required maxlength="60" /></label>
+        <div class="row">
+          <button class="btn primary" type="submit">Guardar</button>
+          <button class="btn ghost" type="button" id="vendorReset">Cancelar</button>
+        </div>
+        <p id="vendorMsg" class="msg"></p>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Vendedores</h2>
+      <table id="vendorTable">
+        <thead><tr><th>Nombre</th><th>IP</th><th>Número</th><th>País</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settingsTab" class="tab-panel" hidden>
+    <div class="card">
+      <h2>Servidor conectado</h2>
+      <p>URL actual: <code id="currentServerUrl"></code></p>
+      <p class="hint">Para cambiar de servidor cierra sesión y vuelve a entrar.</p>
+      <button id="copyServerBtn" class="btn ghost">Copiar URL</button>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
