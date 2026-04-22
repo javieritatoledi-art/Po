@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* XPlay design system — Netflix-inspired dark red/black theme.
+   All colors MUST be HSL. Use semantic tokens only. */
+
+@layer base {
+  :root {
+    /* Core surfaces */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+
+    /* XPlay red */
+    --primary: 357 92% 47%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 357 100% 60%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 357 92% 47%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 16%;
+    --input: 0 0% 14%;
+    --ring: 357 92% 47%;
+
+    --radius: 0.5rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 0% / 0) 0%, hsl(0 0% 0% / 0.6) 60%, hsl(0 0% 4%) 100%);
+    --gradient-hero-side: linear-gradient(90deg, hsl(0 0% 0% / 0.9) 0%, hsl(0 0% 0% / 0.4) 60%, hsl(0 0% 0% / 0) 100%);
+    --gradient-red: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-fade-row: linear-gradient(90deg, hsl(0 0% 4%) 0%, transparent 5%, transparent 95%, hsl(0 0% 4%) 100%);
+
+    /* Shadows */
+    --shadow-card: 0 10px 30px -10px hsl(0 0% 0% / 0.7);
+    --shadow-glow: 0 0 40px hsl(var(--primary) / 0.45);
+
+    /* Motion */
+    --transition-base: 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dark {
+    /* Single dark theme */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body, #root {
+    @apply bg-background text-foreground;
+    min-height: 100%;
+  }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .text-shadow-hero {
+    text-shadow: 0 2px 18px hsl(0 0% 0% / 0.85);
+  }
+}

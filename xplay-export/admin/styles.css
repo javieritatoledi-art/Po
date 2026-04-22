@@ -1,0 +1,60 @@
+:root{
+  --bg:#000; --surface:#111; --border:#1f1f1f; --text:#f5f5f5;
+  --muted:#999; --primary:#e50914; --primary-glow:#ff2a35;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;border-bottom:1px solid var(--border);background:#0a0a0a;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:1.4rem;font-weight:800}
+header h1 small{color:var(--muted);font-weight:500;margin-left:.5rem;font-size:.85rem}
+.brand-x{color:var(--primary)}
+#userBox{display:flex;align-items:center;gap:1rem;color:var(--muted);font-size:.9rem}
+#serverBadge{background:#1a1a1a;border:1px solid var(--border);padding:.25rem .6rem;border-radius:999px;font-size:.75rem;color:#7fff7f}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem;margin:1.5rem 2rem}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.card-head h2{margin:0}
+h2{margin-top:0;font-size:1.1rem}
+hr{border:none;border-top:1px solid var(--border);margin:1rem 0}
+
+form label{display:block;margin-bottom:.9rem;font-size:.85rem;color:var(--muted)}
+form input,form textarea{width:100%;padding:.6rem .8rem;margin-top:.3rem;background:#1a1a1a;border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:inherit;font-size:.95rem}
+form input:focus,form textarea:focus{outline:none;border-color:var(--primary)}
+.hint{color:var(--muted);font-size:.78rem;margin-top:.3rem;display:block}
+.hint code{background:#1a1a1a;padding:.1rem .4rem;border-radius:4px;color:var(--text)}
+
+.btn{padding:.6rem 1.2rem;border:none;border-radius:6px;font-weight:600;cursor:pointer;font-size:.9rem;transition:all .2s}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.primary:hover{background:var(--primary-glow)}
+.btn.primary:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn.ghost:hover{color:var(--text);border-color:var(--text)}
+.btn.danger{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.btn.danger:hover{background:var(--primary);color:#fff}
+.row{display:flex;gap:.5rem;align-items:center}
+.error{color:var(--primary);font-size:.85rem;margin:.5rem 0 0}
+.msg{color:var(--muted);font-size:.85rem;margin:.5rem 0 0}
+.msg.ok{color:#7fff7f}
+.msg.err{color:var(--primary)}
+
+.progress{margin:.5rem 0;background:#1a1a1a;border-radius:6px;overflow:hidden;position:relative;height:24px;border:1px solid var(--border)}
+.progress .bar{height:100%;background:var(--primary);width:0;transition:width .2s}
+.progress span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600}
+
+.tabs{display:flex;gap:.5rem;padding:1rem 2rem 0;flex-wrap:wrap}
+.tab{background:transparent;color:var(--muted);border:none;padding:.7rem 1.2rem;cursor:pointer;font-weight:600;border-bottom:2px solid transparent}
+.tab.active{color:var(--text);border-color:var(--primary)}
+
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.movie-item{background:#1a1a1a;border-radius:6px;overflow:hidden;border:1px solid var(--border);display:flex;flex-direction:column}
+.movie-item img,.movie-item .ph{width:100%;aspect-ratio:2/3;object-fit:cover;background:#222}
+.movie-item .ph{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem;text-align:center;padding:1rem}
+.movie-item .meta{padding:.7rem;flex:1;display:flex;flex-direction:column;gap:.5rem}
+.movie-item h3{margin:0;font-size:.95rem}
+.movie-item p{margin:0;color:var(--muted);font-size:.75rem}
+.movie-item .actions{display:flex;gap:.4rem;margin-top:auto}
+.movie-item .actions .btn{padding:.4rem .6rem;font-size:.75rem;flex:1}
+
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:.7rem;text-align:left;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-weight:500;font-size:.8rem;text-transform:uppercase}
